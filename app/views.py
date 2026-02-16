@@ -12,7 +12,7 @@ def register_view(request):
         email = request.POST.get('email')
 
         if name and email:
-            # Save to database
+           
             user = Register.objects.create(name=name, email=email)
 
             try:
@@ -41,7 +41,7 @@ def contact_view(request):
         message = request.POST.get("message")
 
         if name and email and message:
-            # Save to database
+          
             Contact.objects.create(
                 name=name,
                 email=email,
@@ -53,7 +53,7 @@ def contact_view(request):
                     "New Contact Query",
                     f"Message from {name}\nEmail: {email}\n\nMessage:\n{message}",
                     settings.EMAIL_HOST_USER,
-                    [settings.EMAIL_HOST_USER],  # Admin receives mail
+                    [settings.EMAIL_HOST_USER], 
                     fail_silently=False,
                 )
                 context["result"] = "Message sent successfully!"
